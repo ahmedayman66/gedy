@@ -9,7 +9,7 @@ const storageKey='gedy-saved-v1';
 let fav=new Set(),heroIndex=0,currentCity='الأقصر',noticeTimer,lastPage='home',query='',localItems=[],speech,formDraft=null,mediaUrl='',viewSeq=0;
 try{fav=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]'))}catch{}
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('on');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('toast').classList.remove('on'),3600)}
-const brand=`<a href="#home" class="brand" aria-label="چديييي، الرئيسية">${icon('Landmark',32)}<b>چديييي</b></a>`;
+const brand=`<a href="#home" class="brand" aria-label="چديييى، الرئيسية">${icon('Landmark',32)}<b>چديييى</b></a>`;
 const qrAction=`<a href="#qr" class="qrbtn" title="اعرض رمز التجربة" aria-label="اعرض رمز التجربة">${icon('QrCode',23)}</a>`;
 const micLink=`<a href="#add" class="btn gold mic">${icon('Mic',21)}سجّل حكايتك</a>`;
 function nav(route,mobile=false){
@@ -82,14 +82,14 @@ function mapPage(){
  ${[['الأقصر',32.64,25.70],['أسوان',32.9,24.09]].map(([city,x,y],i)=>`<button data-city="${city}" aria-pressed="${city===currentCity}" class="pin p${i}" style="left:${(x-23.8)*25/3.6}%;top:${(32.6-y)*25/2.94}%"><i></i><b>${city}</b></button>`).join('')}</div></div>
  <section id="city">${mapRegion()}</section></div></main>`
 }
-function about(){return `<main class="wrap narrow">${back()}<div class="paper about"><img src="assets/mnu.webp" width="85" alt="شعار جامعة المنوفية الأهلية"><h1>عن چديييي</h1>
+function about(){return `<main class="wrap narrow">${back()}<div class="paper about"><img src="assets/mnu.webp" width="85" alt="شعار جامعة المنوفية الأهلية"><h1>عن چديييى</h1>
  <p>إيه اللي ممكن يضيع لو صوّرنا الإناء ونسينا نسأل صاحبه إزاي صنعه؟</p>
- <p>«چديييي» مشروع طلابي لفريق جامعة المنوفية الأهلية ضمن «حماية الذاكرة والمكان». بنجمع حكايات الناس مع مصادر عن الأماكن والحِرف، وبنبدأ بالأقصر وأسوان.</p>
+ <p>«چديييى» مشروع طلابي لفريق جامعة المنوفية الأهلية ضمن «حماية الذاكرة والمكان». بنجمع حكايات الناس مع مصادر عن الأماكن والحِرف، وبنبدأ بالأقصر وأسوان.</p>
  <p>الصور توضيحية من مواد العرض وورقة العمل. الحكايات أمثلة كتبها الفريق، والقراءة الصوتية بتعتمد على الأصوات المتاحة على جهازك.</p>
  <h2>خصوصية حكايتك</h2><p>الحكايات اللي بتضيفها بتتحفظ في المتصفح ده بس. مفيش رفع أو نشر، ومسح بيانات الموقع هيمسحها. تقدر تحذف حكايتك أو تنزّل التسجيل من «محفوظاتي».</p>
  <a class="btn gold" href="#qr">${icon('QrCode')}شارك التجربة</a></div></main>`}
-function qrPage(){return `<main class="projector"><div class="show"><section>${brand}<h1>امسح الكود <br>وجرّب <strong>چديييي</strong></h1><p>اكتشف معبد الأقصر وسجّل حكايتك من الموبايل.</p><div class="by"><img src="assets/mnu.webp" alt="">فريق جامعة المنوفية الأهلية</div></section>
- <div class="qrbox"><a href="#home"><img src="assets/qr.png" alt="رمز تجربة چديييي"></a><a class="qrurl" dir="ltr" href="${baseURL}">${baseURL.replace('https://','')}</a></div></div>
+function qrPage(){return `<main class="projector"><div class="show"><section>${brand}<h1>امسح الكود <br>وجرّب <strong>چديييى</strong></h1><p>اكتشف معبد الأقصر وسجّل حكايتك من الموبايل.</p><div class="by"><img src="assets/mnu.webp" alt="">فريق جامعة المنوفية الأهلية</div></section>
+ <div class="qrbox"><a href="#home"><img src="assets/qr.png" alt="رمز تجربة چديييى"></a><a class="qrurl" dir="ltr" href="${baseURL}">${baseURL.replace('https://','')}</a></div></div>
  <div class="qtools">${back('home','التطبيق')}<button id="copy">${icon('Copy',18)} نسخ الرابط</button><a href="assets/qr.png" download="Gedy-GitHub-QR.png">${icon('Download',18)}تنزيل الكود</a>${document.fullscreenEnabled?`<button id="maximize" aria-label="ملء الشاشة">${icon('Maximize',19)}</button>`:''}</div></main>`}
 
 
@@ -266,7 +266,7 @@ document.addEventListener('click',async e=>{
  }
  switch(el.id){
   case 'resetSearch':case 'resetQuery':$('find').value='';$('find').dispatchEvent(new Event('input',{bubbles:true}));$('find').focus();break;
-  case 'copy':share(baseURL,'چديييي',true);break;
+  case 'copy':share(baseURL,'چديييى',true);break;
   case 'maximize':if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen().catch(()=>toast('ملء الشاشة مش متاح هنا'));break;
   case 'confirmDelete':case 'cancelDelete': $('deletePrompt').hidden=el.id==='cancelDelete';$('confirmDelete').hidden=!$('deletePrompt').hidden;break;
   case 'record':record();break;
@@ -294,7 +294,7 @@ async function render(){
  }
  document.body.classList.toggle('showQR',page==='qr');
  $('app').innerHTML=page==='qr'?content:head(active)+content+footer+nav(active,true);
- document.title='چديييي | '+(page==='home'?'حكايات من مصر':document.querySelector('h1')?.innerText||'حكايات من مصر');
+ document.title='چديييى | '+(page==='home'?'حكايات من مصر':document.querySelector('h1')?.innerText||'حكايات من مصر');
  window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',render);
